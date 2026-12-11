@@ -36,3 +36,10 @@ include:
   - board: nice_nano//zmk
     shield: settings_reset
     artifact-name: cornix_dongle_reset
+
+  # Optional variant for setup or users who want a continuously visible display.
+  - board: nice_nano//zmk
+    shield: cornix_dongle_adapter cornix_dongle_ssd1306 dongle_display
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_DISPLAY_BLANK_ON_IDLE=n
+    artifact-name: cornix_dongle_ssd1306_always_on

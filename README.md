@@ -73,7 +73,7 @@ the switch to be on. USB can still power the device with the battery disconnecte
 6. Existing System-layer Bluetooth profile and USB/BLE output bindings now run on
    the dongle. For wireless testing while USB supplies power, select BLE output.
 
-The dongle's display blanks after 60 seconds idle. Deep sleep is disabled on the
+The dongle's display blanks after 10 minutes idle. Deep sleep is disabled on the
 central because it has no physical keys to wake it; use the battery switch to turn
 it off. Both keyboard halves require the dongle in this configuration. Restore
 `cornix_left.uf2` plus `cornix_right.uf2` and reset pairing to return to direct use.
@@ -87,3 +87,23 @@ instead; inspect its INFO_UF2.TXT before changing flash layouts.
 The dongle shows its own battery as well as peripheral battery levels. On these
 clones the battery reading can jump while USB is connected, so assess charge level
 on battery power. Firmware compilation cannot verify physical wiring or radio range.
+
+### Display behaviour and always-on option
+
+`cornix_dongle_ssd1306.uf2` blanks after ten minutes without key/encoder activity.
+Activity received from connected keyboard halves wakes it. USB power is not an
+explicit exemption from display blanking in this pinned ZMK version. The central
+remains awake even when the display is blank.
+
+`cornix_dongle_ssd1306_always_on.uf2` disables idle display blanking on both battery
+and USB. It is useful during setup and requires no screen-wake button, but consumes
+more battery. Flash either application to the dongle; switching between these two
+variants does not require a settings reset or reflashing the halves.
+
+The upper-left symbols show USB and Bluetooth host outputs, with the active
+Bluetooth profile number and status. Battery percentages at the upper right are
+for the dongle and the two peripherals (peripheral order follows connection slots,
+not guaranteed left/right). An unreported/zero battery may be hidden. The bottom
+shows modifier/lock indicators, the active layer and the Bongo Cat typing animation.
+These icons are not a list of paired keyboard halves. A photo is needed to identify
+an unexpected displayed symbol precisely.
