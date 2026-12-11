@@ -1,0 +1,4 @@
+config SHIELD_CORNIX_DONGLE_SSD1306
+	def_bool $(shields_list_contains,cornix_dongle_ssd1306)
+
+#vim: set ft=kconfig:
