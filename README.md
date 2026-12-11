@@ -107,3 +107,16 @@ not guaranteed left/right). An unreported/zero battery may be hidden. The bottom
 shows modifier/lock indicators, the active layer and the Bongo Cat typing animation.
 These icons are not a list of paired keyboard halves. A photo is needed to identify
 an unexpected displayed symbol precisely.
+
+### Diagnosing connected halves that do not type
+
+The pinned ZMK commit includes PR #3216, and the central's generated configuration
+has `CONFIG_BT_ATT_TX_COUNT=10`; do not assume issue #3156 is present just because
+the build uses Zephyr 4.1.
+
+`cornix_dongle_ssd1306_debug.uf2` keeps the screen on and exposes USB debug logs,
+with Studio disabled to keep RPC traffic out of the log serial port. It retains
+battery fetching, the keymap and the SDA20/SCL17 wiring. Flash it only to the
+dongle without resetting settings, then capture logs while resetting each half
+and pressing a few test keys. Restore either normal dongle image afterwards.
+Logs can contain key positions; capture only deliberate test keystrokes.

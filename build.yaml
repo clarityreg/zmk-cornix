@@ -43,3 +43,10 @@ include:
     snippet: studio-rpc-usb-uart
     cmake-args: -DCONFIG_ZMK_DISPLAY_BLANK_ON_IDLE=n
     artifact-name: cornix_dongle_ssd1306_always_on
+
+  # Diagnostic central: serial logs instead of Studio RPC, always-on OLED.
+  - board: nice_nano//zmk
+    shield: cornix_dongle_adapter cornix_dongle_ssd1306 dongle_display
+    snippet: zmk-usb-logging
+    cmake-args: -DCONFIG_ZMK_DISPLAY_BLANK_ON_IDLE=n -DCONFIG_ZMK_STUDIO=n
+    artifact-name: cornix_dongle_ssd1306_debug
