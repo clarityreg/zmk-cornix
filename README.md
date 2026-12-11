@@ -48,7 +48,7 @@ central with a 128x64 SSD1306 I2C OLED at address 0x3c. It shares
 `config/cornix.keymap` through `config/cornix_dongle_adapter.keymap`; all existing
 key bindings and encoder actions are retained. GitHub Actions builds the UF2s.
 
-Wiring: OLED SDA to P0.17, SCL to P0.20, VCC to regulated 3.3V and GND to GND.
+Wiring: OLED SDA to P0.20, SCL to P0.17, VCC to regulated 3.3V and GND to GND.
 Protected 3.7V battery positive goes through a switch to B+; negative goes to B-.
 Leave the charger BOOST jumper open. With this switch placement, charging requires
 the switch to be on. USB can still power the device with the battery disconnected.
