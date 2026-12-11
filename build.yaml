@@ -21,3 +21,18 @@ include:
     shield: settings_reset
     snippet: studio-rpc-usb-uart nrf52840-nosd
     artifact-name: cornix_reset
+
+  # Battery-powered Pro Micro/nice!nano-compatible dongle with SSD1306 OLED.
+  # Keep the standard SoftDevice-offset layout used by clone UF2 bootloaders.
+  - board: nice_nano//zmk
+    shield: cornix_dongle_adapter cornix_dongle_ssd1306 dongle_display
+    snippet: studio-rpc-usb-uart
+    artifact-name: cornix_dongle_ssd1306
+
+  - board: cornix_ph_left//zmk
+    shield: cornix_indicator
+    artifact-name: cornix_left_for_dongle
+
+  - board: nice_nano//zmk
+    shield: settings_reset
+    artifact-name: cornix_dongle_reset

@@ -1,0 +1,2 @@
+/* Share the existing Cornix keymap, including knobs and host profiles. */
+#include "cornix.keymap"
