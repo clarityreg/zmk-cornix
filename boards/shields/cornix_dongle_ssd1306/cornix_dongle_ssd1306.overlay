@@ -30,7 +30,7 @@
     pinctrl-0 = <&i2c0_default>;
     pinctrl-1 = <&i2c0_sleep>;
 	oled: ssd1306@3c {
-        compatible = "solomon,ssd1306";
+        compatible = "solomon,ssd1306fb";
         reg = <0x3c>;
         height = <64>;
 
